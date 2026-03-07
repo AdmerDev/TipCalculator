@@ -8,14 +8,50 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State private var amount: Double?
+    
+    let tipPercentage = ["5%", "10%", "15%", "20%", "25%"]
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        NavigationStack {
+            VStack {
+                Form {
+                    Section("Enter Amount") {
+                        VStack {
+                            HStack {
+                                TextField("Enter Amount", value: $amount, format: .number)
+                                    .keyboardType(.decimalPad)
+                            }
+                        }
+                        .padding()
+                    }
+                    
+                    VStack {
+                        Text("Amount: \(amount ?? 0.00, specifier: "%.2f")")
+                    }
+                    .padding()
+                    
+                    Section("Section 1") {
+                        VStack {
+                            Image(systemName: "globe")
+                                .imageScale(.large)
+                                .foregroundStyle(.tint)
+                            Text("Hello, world!")
+                        }
+                        .padding()
+                    }
+                    
+                    VStack {
+                        Image(systemName: "globe")
+                            .imageScale(.large)
+                            .foregroundStyle(.tint)
+                        Text("Hello, world!")
+                    }
+                    .padding()
+                }
+            }
+            .navigationTitle("Tip Calculator")
         }
-        .padding()
     }
 }
 
