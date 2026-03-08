@@ -9,9 +9,10 @@ import SwiftUI
 
 struct ContentView: View {
     @State private var amount: Double?
+    @State private var selectedPercentage = "10%"
     @FocusState private var amountIsFocused: Bool
     
-    let tipPercentage = ["5%", "10%", "15%", "20%", "25%"]
+    let tipPercentages = ["5%", "10%", "15%", "20%", "25%"]
     
     var body: some View {
         NavigationStack {
@@ -33,14 +34,13 @@ struct ContentView: View {
                     }
                     .padding()
                     
-                    Section("Section 1") {
-                        VStack {
-                            Image(systemName: "globe")
-                                .imageScale(.large)
-                                .foregroundStyle(.tint)
-                            Text("Hello, world!")
+                    Section("Tip Percentage") {
+                        Picker("Tip Percentage", selection: $selectedPercentage) {
+                            ForEach(tipPercentages, id: \.self) {
+                                Text($0)
+                            }
                         }
-                        .padding()
+                        .pickerStyle(.palette)
                     }
                     
                     VStack {
