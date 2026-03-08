@@ -10,6 +10,8 @@ import SwiftUI
 struct ContentView: View {
     @State private var amount: Double?
     @State private var selectedPercentage = "10%"
+    @State private var tipAmount = 0.00
+    @State private var totalOnBill = 0.00
     @FocusState private var amountIsFocused: Bool
     
     let tipPercentages = ["5%", "10%", "15%", "20%", "25%"]
@@ -44,10 +46,17 @@ struct ContentView: View {
                     }
                     
                     VStack {
-                        Image(systemName: "globe")
-                            .imageScale(.large)
-                            .foregroundStyle(.tint)
-                        Text("Hello, world!")
+                        HStack {
+                            Text("Tip Amount:")
+                            Spacer()
+                            Text("\(tipAmount, format: .currency(code: Locale.current.currency?.identifier ?? "USD"))")
+                        }
+                        
+                        HStack {
+                            Text("Total Bill Amount:")
+                            Spacer()
+                            Text("\(totalOnBill, format: .currency(code: Locale.current.currency?.identifier ?? "USD"))")
+                        }
                     }
                     .padding()
                 }
@@ -63,6 +72,22 @@ struct ContentView: View {
                 }
             }
         }
+    }
+    
+    func calculateTip() {
+        if selectedPercentage == "5%" {
+            tipAmount = (amount ?? 0.00) * 0.05
+        } else if selectedPercentage == "10%" {
+            tipAmount = (amount ?? 0.00) * 0.1
+        } else if selectedPercentage == "15%" {
+            tipAmount = (amount ?? 0.00) * 0.15
+        } else if selectedPercentage == "20%" {
+            tipAmount = (amount ?? 0.00) * 0.2
+        } else {
+            tipAmount = (amount ?? 0.00) * 0.25
+        }
+        
+        totalOnBill = (amount ?? 0.00) + tipAmount
     }
 }
 
