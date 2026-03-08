@@ -29,7 +29,7 @@ struct ContentView: View {
                     }
                     
                     VStack {
-                        Text("Amount: \(amount ?? 0.00, specifier: "%.2f")")
+                        Text("Amount: \(amount ?? 0.00, format: .currency(code: Locale.current.currency?.identifier ?? "USD"))")
                     }
                     .padding()
                     
