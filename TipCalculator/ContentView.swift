@@ -9,6 +9,7 @@ import SwiftUI
 
 struct ContentView: View {
     @State private var amount: Double?
+    @FocusState private var amountIsFocused: Bool
     
     let tipPercentage = ["5%", "10%", "15%", "20%", "25%"]
     
@@ -20,6 +21,7 @@ struct ContentView: View {
                         VStack {
                             HStack {
                                 TextField("Enter Amount", value: $amount, format: .number)
+                                    .focused($amountIsFocused)
                                     .keyboardType(.decimalPad)
                             }
                         }
@@ -51,6 +53,15 @@ struct ContentView: View {
                 }
             }
             .navigationTitle("Tip Calculator")
+            .toolbar {
+                if amountIsFocused {
+                    Button {
+                        amountIsFocused = false
+                    } label: {
+                        Text("Done")
+                    }
+                }
+            }
         }
     }
 }
