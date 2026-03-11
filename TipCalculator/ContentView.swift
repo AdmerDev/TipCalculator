@@ -56,11 +56,6 @@ struct ContentView: View {
                         .padding()
                     }
                     
-                    VStack {
-                        Text("Amount: \(amount ?? 0.00, format: .currency(code: Locale.current.currency?.identifier ?? "USD"))")
-                    }
-                    .padding()
-                    
                     Section("Tip Percentage") {
                         Picker("Tip Percentage", selection: $selectedPercentage) {
                             ForEach(tipPercentages, id: \.self) {
