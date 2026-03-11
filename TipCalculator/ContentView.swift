@@ -45,7 +45,7 @@ struct ContentView: View {
         NavigationStack {
             VStack {
                 Form {
-                    Section("Enter Amount") {
+                    Section("Amount") {
                         VStack {
                             HStack {
                                 TextField("Enter Amount", value: $amount, format: .number)
