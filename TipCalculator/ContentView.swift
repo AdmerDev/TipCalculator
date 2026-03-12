@@ -10,6 +10,8 @@ import SwiftUI
 struct ContentView: View {
     @State private var amount: Double?
     @State private var selectedPercentage = "10%"
+    @State private var selectedPercentageSlider = 10.00
+    @State private var showPicker = true
     @FocusState private var amountIsFocused: Bool
     
     let tipPercentages = ["5%", "10%", "15%", "20%", "25%"]
@@ -19,16 +21,20 @@ struct ContentView: View {
         var amountOfTip = 0.00
         let amountOfBill = (amount ?? 0.00)
         
-        if selectPercentage == "5%" {
-            amountOfTip = amountOfBill * 0.05
-        } else if selectPercentage == "10%" {
-            amountOfTip = amountOfBill * 0.1
-        } else if selectPercentage == "15%" {
-            amountOfTip = amountOfBill * 0.15
-        } else if selectPercentage == "20%" {
-            amountOfTip = amountOfBill * 0.2
+        if showPicker {
+            if selectPercentage == "5%" {
+                amountOfTip = amountOfBill * 0.05
+            } else if selectPercentage == "10%" {
+                amountOfTip = amountOfBill * 0.1
+            } else if selectPercentage == "15%" {
+                amountOfTip = amountOfBill * 0.15
+            } else if selectPercentage == "20%" {
+                amountOfTip = amountOfBill * 0.2
+            } else {
+                amountOfTip = amountOfBill * 0.25
+            }
         } else {
-            amountOfTip = amountOfBill * 0.25
+            amountOfTip = amountOfBill * (selectedPercentageSlider / 100)
         }
         
         return amountOfTip
@@ -57,12 +63,19 @@ struct ContentView: View {
                     }
                     
                     Section("Tip Percentage") {
-                        Picker("Tip Percentage", selection: $selectedPercentage) {
-                            ForEach(tipPercentages, id: \.self) {
-                                Text($0)
+                        if showPicker {
+                            Picker("Tip Percentage", selection: $selectedPercentage) {
+                                ForEach(tipPercentages, id: \.self) {
+                                    Text($0)
+                                }
                             }
+                            .pickerStyle(.palette)
+                        } else {
+                            Slider(value: $selectedPercentageSlider, in: 1...100, step: 1)
+                                .listRowSeparator(.hidden)
+                            
+                            Text("\(Int(selectedPercentageSlider))%")
                         }
-                        .pickerStyle(.palette)
                     }
                     
                     VStack {
@@ -71,6 +84,7 @@ struct ContentView: View {
                             Spacer()
                             Text("\(tipAmount, format: .currency(code: Locale.current.currency?.identifier ?? "USD"))")
                         }
+                        .padding(.bottom)
                         
                         HStack {
                             Text("Total Bill Amount:")
@@ -88,6 +102,14 @@ struct ContentView: View {
                         amountIsFocused = false
                     } label: {
                         Text("Done")
+                    }
+                } else if showPicker {
+                    Button("Show Slider", systemImage: "slider.horizontal.below.rectangle") {
+                        showPicker = false
+                    }
+                } else {
+                    Button("Show Picker", systemImage: "list.bullet") {
+                        showPicker = true
                     }
                 }
             }
