@@ -70,10 +70,10 @@ struct ContentView: View {
                             }
                             .pickerStyle(.palette)
                         } else {
-                            Slider(value: $selectedPercentageSlider, in: 1...100, step: 1)
+                            Text("\(Int(selectedPercentageSlider))%")
                                 .listRowSeparator(.hidden)
                             
-                            Text("\(Int(selectedPercentageSlider))%")
+                            Slider(value: $selectedPercentageSlider, in: 1...100, step: 1)
                         }
                     }
                     
