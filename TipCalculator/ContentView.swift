@@ -17,18 +17,17 @@ struct ContentView: View {
     let tipPercentages = ["5%", "10%", "15%", "20%", "25%"]
     
     var tipAmount: Double {
-        let selectPercentage = selectedPercentage
         var amountOfTip = 0.00
         let amountOfBill = (amount ?? 0.00)
         
         if showPicker {
-            if selectPercentage == "5%" {
+            if selectedPercentage == "5%" {
                 amountOfTip = amountOfBill * 0.05
-            } else if selectPercentage == "10%" {
+            } else if selectedPercentage == "10%" {
                 amountOfTip = amountOfBill * 0.1
-            } else if selectPercentage == "15%" {
+            } else if selectedPercentage == "15%" {
                 amountOfTip = amountOfBill * 0.15
-            } else if selectPercentage == "20%" {
+            } else if selectedPercentage == "20%" {
                 amountOfTip = amountOfBill * 0.2
             } else {
                 amountOfTip = amountOfBill * 0.25
