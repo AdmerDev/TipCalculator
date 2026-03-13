@@ -21,15 +21,16 @@ struct ContentView: View {
         let amountOfBill = (amount ?? 0.00)
         
         if showPicker {
-            if selectedPercentage == "5%" {
+            switch selectedPercentage {
+            case "5%":
                 amountOfTip = amountOfBill * 0.05
-            } else if selectedPercentage == "10%" {
+            case "10%":
                 amountOfTip = amountOfBill * 0.1
-            } else if selectedPercentage == "15%" {
+            case "15%":
                 amountOfTip = amountOfBill * 0.15
-            } else if selectedPercentage == "20%" {
+            case "20%":
                 amountOfTip = amountOfBill * 0.2
-            } else {
+            default:
                 amountOfTip = amountOfBill * 0.25
             }
         } else {
